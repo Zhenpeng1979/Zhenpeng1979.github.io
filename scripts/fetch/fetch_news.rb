@@ -55,7 +55,8 @@ def fallback_items(now = Time.now.utc)
 end
 
 def fetch_feed(source)
-  URI.open(source[:url], read_timeout: 15, open_timeout: 15, "User-Agent" => "finance-mvp-bot") do |feed|
+  uri = URI.parse(source[:url])
+  uri.open(read_timeout: 15, open_timeout: 15, "User-Agent" => "finance-mvp-bot") do |feed|
     rss = RSS::Parser.parse(feed.read, false)
     Array(rss&.items).first(5).filter_map do |item|
       title = item.respond_to?(:title) ? item.title.to_s.strip : ""
