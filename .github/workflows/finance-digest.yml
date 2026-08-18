@@ -1,0 +1,44 @@
+name: Update finance digest
+
+on:
+  schedule:
+    - cron: "0 0,12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-finance-digest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Refresh finance data
+        run: |
+          ruby scripts/fetch/fetch_news.rb
+          ruby scripts/fetch/fetch_market.rb
+          ruby scripts/build/build_daily.rb
+
+      - name: Validate site build
+        run: bundle exec jekyll build --trace
+
+      - name: Commit updates
+        run: |
+          git add content/daily data/news data/market _data/finance_snapshot.yml
+          if git diff --cached --quiet; then
+            echo "No updates to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update finance digest"
+          git push
