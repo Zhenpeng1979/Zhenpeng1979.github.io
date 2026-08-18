@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-08-18T14:56:42Z",
+  "generated_at": "2026-08-18T15:01:33Z",
   "indices": [
     {
-      "name": "S&P 500",
+      "name": "S&P 500（样本）",
       "value": "5,640.21",
-      "change": "+0.42%"
+      "change": "静态样本"
     },
     {
-      "name": "Nasdaq 100",
+      "name": "Nasdaq 100（样本）",
       "value": "20,214.85",
-      "change": "+0.58%"
+      "change": "静态样本"
     },
     {
-      "name": "STOXX Europe 600",
+      "name": "STOXX Europe 600（样本）",
       "value": "534.11",
-      "change": "-0.14%"
+      "change": "静态样本"
     }
   ],
   "fx": [
@@ -50,5 +50,9 @@
       "region": "中国",
       "event": "人民币汇率与流动性跟踪"
     }
+  ],
+  "notes": [
+    "指数部分暂为静态样本，占位展示页面结构。",
+    "如需接入实时或日频指数，请替换为稳定公开接口。"
   ]
 }

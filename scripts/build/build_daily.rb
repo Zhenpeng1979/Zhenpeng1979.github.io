@@ -37,7 +37,10 @@ front_matter = {
 }
 
 headline_lines = news.fetch("items", []).first(5).map do |item|
-  "- **#{item['source']}**：[#{item['title']}](#{item['link']})"
+  title = item["title"]
+  link = item["link"].to_s.strip
+  rendered_title = link.empty? ? title : "[#{title}](#{link})"
+  "- **#{item['source']}**：#{rendered_title}"
 end
 
 index_lines = market.fetch("indices", []).map do |item|

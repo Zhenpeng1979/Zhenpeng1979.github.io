@@ -23,16 +23,16 @@ summary: 聚合当日主要宏观、市场与 AI 金融动态，形成可归档�
 
 ## 今日要闻
 
-- **BBC Business**：[Global equities trade cautiously ahead of central bank signals](https://example.com/news/equities-central-bank-signals)
-- **IMF News**：[IMF highlights uneven recovery and persistent financing pressure](https://example.com/news/imf-recovery-financing-pressure)
-- **MarketWatch Top Stories**：[Oil extends gains as traders weigh supply risks and dollar moves](https://example.com/news/oil-supply-risks-dollar)
+- **BBC Business**：Global equities trade cautiously ahead of central bank signals
+- **IMF News**：IMF highlights uneven recovery and persistent financing pressure
+- **MarketWatch Top Stories**：Oil extends gains as traders weigh supply risks and dollar moves
 
 ## 市场表现
 
 ### 主要指数
-- **S&P 500**：5,640.21（+0.42%）
-- **Nasdaq 100**：20,214.85（+0.58%）
-- **STOXX Europe 600**：534.11（-0.14%）
+- **S&P 500（样本）**：5,640.21（静态样本）
+- **Nasdaq 100（样本）**：20,214.85（静态样本）
+- **STOXX Europe 600（样本）**：534.11（静态样本）
 
 ### 汇率快照
 - **EUR/USD**：1.0942（+0.12%）

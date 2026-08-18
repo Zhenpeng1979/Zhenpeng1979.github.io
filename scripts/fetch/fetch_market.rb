@@ -7,14 +7,14 @@ require "open-uri"
 require "rexml/document"
 require "time"
 
-ROOT = File.expand_path("../..", __dir__)
-OUTPUT_DIR = File.join(ROOT, "data", "market")
+root = File.expand_path("../..", __dir__)
+output_dir = File.join(root, "data", "market")
 ECB_URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
 
-DEFAULT_INDICES = [
-  { "name" => "S&P 500", "value" => "5,640.21", "change" => "+0.42%" },
-  { "name" => "Nasdaq 100", "value" => "20,214.85", "change" => "+0.58%" },
-  { "name" => "STOXX Europe 600", "value" => "534.11", "change" => "-0.14%" }
+PLACEHOLDER_INDICES = [
+  { "name" => "S&P 500（样本）", "value" => "5,640.21", "change" => "静态样本" },
+  { "name" => "Nasdaq 100（样本）", "value" => "20,214.85", "change" => "静态样本" },
+  { "name" => "STOXX Europe 600（样本）", "value" => "534.11", "change" => "静态样本" }
 ].freeze
 
 DEFAULT_FX = [
@@ -23,11 +23,13 @@ DEFAULT_FX = [
   { "name" => "EUR/JPY", "value" => "168.42", "change" => "+0.21%" }
 ].freeze
 
-DEFAULT_MACRO = [
-  { "date" => Time.now.strftime("%Y-%m-%d"), "region" => "美国", "event" => "零售销售观察" },
-  { "date" => Time.now.strftime("%Y-%m-%d"), "region" => "欧洲", "event" => "ECB 官员讲话" },
-  { "date" => Time.now.strftime("%Y-%m-%d"), "region" => "中国", "event" => "人民币汇率与流动性跟踪" }
-].freeze
+def default_macro(date)
+  [
+    { "date" => date, "region" => "美国", "event" => "零售销售观察" },
+    { "date" => date, "region" => "欧洲", "event" => "ECB 官员讲话" },
+    { "date" => date, "region" => "中国", "event" => "人民币汇率与流动性跟踪" }
+  ]
+end
 
 def fetch_ecb_fx
   xml = URI.open(ECB_URL, read_timeout: 15, open_timeout: 15, "User-Agent" => "finance-mvp-bot", &:read)
@@ -59,14 +61,18 @@ end
 generated_at = Time.now.utc
 payload = {
   "generated_at" => generated_at.iso8601,
-  "indices" => DEFAULT_INDICES,
+  "indices" => PLACEHOLDER_INDICES,
   "fx" => fetch_ecb_fx,
-  "macro" => DEFAULT_MACRO
+  "macro" => default_macro(generated_at.strftime("%Y-%m-%d")),
+  "notes" => [
+    "指数部分暂为静态样本，占位展示页面结构。",
+    "如需接入实时或日频指数，请替换为稳定公开接口。"
+  ]
 }
 
-FileUtils.mkdir_p(OUTPUT_DIR)
-dated_path = File.join(OUTPUT_DIR, "#{generated_at.strftime('%Y-%m-%d')}.json")
-latest_path = File.join(OUTPUT_DIR, "latest.json")
+FileUtils.mkdir_p(output_dir)
+dated_path = File.join(output_dir, "#{generated_at.strftime('%Y-%m-%d')}.json")
+latest_path = File.join(output_dir, "latest.json")
 
 json = JSON.pretty_generate(payload)
 File.write(dated_path, json)

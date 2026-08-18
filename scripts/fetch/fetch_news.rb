@@ -1,15 +1,14 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require "digest"
 require "fileutils"
 require "json"
 require "open-uri"
 require "rss"
 require "time"
 
-ROOT = File.expand_path("../..", __dir__)
-OUTPUT_DIR = File.join(ROOT, "data", "news")
+root = File.expand_path("../..", __dir__)
+output_dir = File.join(root, "data", "news")
 
 SOURCES = [
   {
@@ -29,29 +28,31 @@ SOURCES = [
   }
 ].freeze
 
-FALLBACK_ITEMS = [
-  {
-    "source" => "BBC Business",
-    "category" => "市场",
-    "published_at" => "2026-08-18T07:30:00Z",
-    "title" => "Global equities trade cautiously ahead of central bank signals",
-    "link" => "https://example.com/news/equities-central-bank-signals"
-  },
-  {
-    "source" => "IMF News",
-    "category" => "宏观",
-    "published_at" => "2026-08-18T06:50:00Z",
-    "title" => "IMF highlights uneven recovery and persistent financing pressure",
-    "link" => "https://example.com/news/imf-recovery-financing-pressure"
-  },
-  {
-    "source" => "MarketWatch Top Stories",
-    "category" => "市场",
-    "published_at" => "2026-08-18T06:10:00Z",
-    "title" => "Oil extends gains as traders weigh supply risks and dollar moves",
-    "link" => "https://example.com/news/oil-supply-risks-dollar"
-  }
-].freeze
+def fallback_items(now = Time.now.utc)
+  [
+    {
+      "source" => "BBC Business",
+      "category" => "市场",
+      "published_at" => now.iso8601,
+      "title" => "Global equities trade cautiously ahead of central bank signals",
+      "link" => ""
+    },
+    {
+      "source" => "IMF News",
+      "category" => "宏观",
+      "published_at" => (now - 1800).iso8601,
+      "title" => "IMF highlights uneven recovery and persistent financing pressure",
+      "link" => ""
+    },
+    {
+      "source" => "MarketWatch Top Stories",
+      "category" => "市场",
+      "published_at" => (now - 3600).iso8601,
+      "title" => "Oil extends gains as traders weigh supply risks and dollar moves",
+      "link" => ""
+    }
+  ]
+end
 
 def fetch_feed(source)
   URI.open(source[:url], read_timeout: 15, open_timeout: 15, "User-Agent" => "finance-mvp-bot") do |feed|
@@ -84,8 +85,11 @@ rescue StandardError => e
 end
 
 items = SOURCES.flat_map { |source| fetch_feed(source) }
-items = FALLBACK_ITEMS if items.empty?
-items = items.uniq { |item| Digest::SHA256.hexdigest("#{item['title']}|#{item['link']}") }
+items = fallback_items if items.empty?
+items = items.uniq do |item|
+  link = item["link"].to_s.strip
+  link.empty? ? item["title"] : [item["title"], link]
+end
 items = items.sort_by { |item| item["published_at"] }.reverse
 
 generated_at = Time.now.utc
@@ -95,9 +99,9 @@ payload = {
   "sources" => items.map { |item| item["source"] }.uniq
 }
 
-FileUtils.mkdir_p(OUTPUT_DIR)
-dated_path = File.join(OUTPUT_DIR, "#{generated_at.strftime('%Y-%m-%d')}.json")
-latest_path = File.join(OUTPUT_DIR, "latest.json")
+FileUtils.mkdir_p(output_dir)
+dated_path = File.join(output_dir, "#{generated_at.strftime('%Y-%m-%d')}.json")
+latest_path = File.join(output_dir, "latest.json")
 
 json = JSON.pretty_generate(payload)
 File.write(dated_path, json)

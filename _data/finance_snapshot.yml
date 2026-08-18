@@ -1,5 +1,5 @@
 ---
-updated_at: '2026-08-18T14:56:42Z'
+updated_at: '2026-08-18T15:01:33Z'
 news:
 - source: BBC Business
   title: Global equities trade cautiously ahead of central bank signals
@@ -9,15 +9,15 @@ news:
   title: Oil extends gains as traders weigh supply risks and dollar moves
 market:
   indices:
-  - name: S&P 500
+  - name: S&P 500（样本）
     value: '5,640.21'
-    change: "+0.42%"
-  - name: Nasdaq 100
+    change: 静态样本
+  - name: Nasdaq 100（样本）
     value: '20,214.85'
-    change: "+0.58%"
-  - name: STOXX Europe 600
+    change: 静态样本
+  - name: STOXX Europe 600（样本）
     value: '534.11'
-    change: "-0.14%"
+    change: 静态样本
   fx:
   - name: EUR/USD
     value: '1.0942'
