@@ -9,15 +9,15 @@ news:
   title: Oil extends gains as traders weigh supply risks and dollar moves
 market:
   indices:
-  - name: S&P 500（样本）
-    value: '5,640.21'
-    change: 静态样本
-  - name: Nasdaq 100（样本）
-    value: '20,214.85'
-    change: 静态样本
-  - name: STOXX Europe 600（样本）
-    value: '534.11'
-    change: 静态样本
+  - name: S&P 500
+    value: N/A
+    change: N/A
+  - name: Nasdaq 100
+    value: N/A
+    change: N/A
+  - name: STOXX Europe 600
+    value: N/A
+    change: N/A
   fx:
   - name: EUR/USD
     value: '1.0942'

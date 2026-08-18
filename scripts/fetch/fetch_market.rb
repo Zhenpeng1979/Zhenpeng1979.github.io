@@ -3,18 +3,29 @@
 
 require "fileutils"
 require "json"
+require "net/http"
 require "open-uri"
 require "rexml/document"
 require "time"
+require "uri"
 
 root = File.expand_path("../..", __dir__)
 output_dir = File.join(root, "data", "market")
 ECB_URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
 
-PLACEHOLDER_INDICES = [
-  { "name" => "S&P 500（样本）", "value" => "5,640.21", "change" => "静态样本" },
-  { "name" => "Nasdaq 100（样本）", "value" => "20,214.85", "change" => "静态样本" },
-  { "name" => "STOXX Europe 600（样本）", "value" => "534.11", "change" => "静态样本" }
+# Yahoo Finance public v8 quote endpoint (no API key required)
+YAHOO_QUOTE_URL = "https://query1.finance.yahoo.com/v8/finance/chart/%s?interval=1d&range=2d"
+
+INDEX_SYMBOLS = [
+  { "symbol" => "^GSPC",   "name" => "S&P 500" },
+  { "symbol" => "^NDX",    "name" => "Nasdaq 100" },
+  { "symbol" => "^STOXX",  "name" => "STOXX Europe 600" }
+].freeze
+
+DEFAULT_INDICES = [
+  { "name" => "S&P 500",           "value" => "N/A", "change" => "N/A" },
+  { "name" => "Nasdaq 100",        "value" => "N/A", "change" => "N/A" },
+  { "name" => "STOXX Europe 600",  "value" => "N/A", "change" => "N/A" }
 ].freeze
 
 DEFAULT_FX = [
@@ -29,6 +40,52 @@ def default_macro(date)
     { "date" => date, "region" => "欧洲", "event" => "ECB 官员讲话" },
     { "date" => date, "region" => "中国", "event" => "人民币汇率与流动性跟踪" }
   ]
+end
+
+def fetch_yahoo_quote(symbol)
+  url = URI(format(YAHOO_QUOTE_URL, URI.encode_www_form_component(symbol)))
+  req = Net::HTTP::Get.new(url)
+  req["User-Agent"] = "Mozilla/5.0 (finance-mvp-bot)"
+  req["Accept"] = "application/json"
+
+  resp = Net::HTTP.start(url.host, url.port, use_ssl: true, read_timeout: 15, open_timeout: 15) do |http|
+    http.request(req)
+  end
+
+  return nil unless resp.is_a?(Net::HTTPSuccess)
+
+  data = JSON.parse(resp.body)
+  result = data.dig("chart", "result", 0)
+  return nil unless result
+
+  meta = result["meta"]
+  price = meta["regularMarketPrice"]
+  prev  = meta["chartPreviousClose"] || meta["previousClose"]
+  return nil unless price && prev && prev != 0
+
+  change_pct = ((price - prev) / prev * 100).round(2)
+  sign = change_pct >= 0 ? "+" : ""
+  {
+    "value"  => format("%.2f", price),
+    "change" => "#{sign}#{change_pct}%"
+  }
+rescue StandardError => e
+  warn "[fetch_market] Yahoo quote #{symbol} failed: #{e.message}"
+  nil
+end
+
+def fetch_indices
+  INDEX_SYMBOLS.map do |entry|
+    quote = fetch_yahoo_quote(entry["symbol"])
+    if quote
+      { "name" => entry["name"], "value" => quote["value"], "change" => quote["change"] }
+    else
+      { "name" => entry["name"], "value" => "N/A", "change" => "N/A" }
+    end
+  end
+rescue StandardError => e
+  warn "[fetch_market] fetch_indices failed: #{e.message}"
+  DEFAULT_INDICES
 end
 
 def fetch_ecb_fx
@@ -61,12 +118,12 @@ end
 generated_at = Time.now.utc
 payload = {
   "generated_at" => generated_at.iso8601,
-  "indices" => PLACEHOLDER_INDICES,
+  "indices" => fetch_indices,
   "fx" => fetch_ecb_fx,
   "macro" => default_macro(generated_at.strftime("%Y-%m-%d")),
   "notes" => [
-    "指数部分暂为静态样本，占位展示页面结构。",
-    "如需接入实时或日频指数，请替换为稳定公开接口。"
+    "指数数据来自 Yahoo Finance 公开接口（每日刷新）。",
+    "汇率数据来自欧洲央行（ECB）每日参考汇率。"
   ]
 }
 
