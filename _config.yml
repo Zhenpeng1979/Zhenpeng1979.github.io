@@ -1,5 +1,5 @@
-title: "Zhenpeng 的技术博客"
-description: "记录工程实践、源码阅读、架构思考与工具技巧"
+title: "全球财经知识库"
+description: "基于 GitHub Pages 的全球财经开源知识库与日报系统 MVP"
 url: "https://Zhenpeng1979.github.io"
 baseurl: ""   # 用户站点必须留空
 lang: zh-CN
@@ -22,6 +22,10 @@ minima:
 
 # 导航
 header_pages:
+  - daily.md
+  - topics.md
+  - sources.md
+  - tags.md
   - about.md
 
 # Feed/SEO

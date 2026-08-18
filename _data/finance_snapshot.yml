@@ -1,0 +1,40 @@
+---
+updated_at: '2026-08-18T14:56:42Z'
+news:
+- source: BBC Business
+  title: Global equities trade cautiously ahead of central bank signals
+- source: IMF News
+  title: IMF highlights uneven recovery and persistent financing pressure
+- source: MarketWatch Top Stories
+  title: Oil extends gains as traders weigh supply risks and dollar moves
+market:
+  indices:
+  - name: S&P 500
+    value: '5,640.21'
+    change: "+0.42%"
+  - name: Nasdaq 100
+    value: '20,214.85'
+    change: "+0.58%"
+  - name: STOXX Europe 600
+    value: '534.11'
+    change: "-0.14%"
+  fx:
+  - name: EUR/USD
+    value: '1.0942'
+    change: "+0.12%"
+  - name: EUR/CNY
+    value: '7.9234'
+    change: "-0.08%"
+  - name: EUR/JPY
+    value: '168.42'
+    change: "+0.21%"
+macro:
+- date: '2026-08-18'
+  region: 美国
+  event: 零售销售观察
+- date: '2026-08-18'
+  region: 欧洲
+  event: ECB 官员讲话
+- date: '2026-08-18'
+  region: 中国
+  event: 人民币汇率与流动性跟踪

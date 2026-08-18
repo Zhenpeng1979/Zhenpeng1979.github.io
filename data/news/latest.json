@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-08-18T14:56:42Z",
+  "items": [
+    {
+      "source": "BBC Business",
+      "category": "市场",
+      "published_at": "2026-08-18T07:30:00Z",
+      "title": "Global equities trade cautiously ahead of central bank signals",
+      "link": "https://example.com/news/equities-central-bank-signals"
+    },
+    {
+      "source": "IMF News",
+      "category": "宏观",
+      "published_at": "2026-08-18T06:50:00Z",
+      "title": "IMF highlights uneven recovery and persistent financing pressure",
+      "link": "https://example.com/news/imf-recovery-financing-pressure"
+    },
+    {
+      "source": "MarketWatch Top Stories",
+      "category": "市场",
+      "published_at": "2026-08-18T06:10:00Z",
+      "title": "Oil extends gains as traders weigh supply risks and dollar moves",
+      "link": "https://example.com/news/oil-supply-risks-dollar"
+    }
+  ],
+  "sources": [
+    "BBC Business",
+    "IMF News",
+    "MarketWatch Top Stories"
+  ]
+}

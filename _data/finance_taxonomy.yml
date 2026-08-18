@@ -1,0 +1,18 @@
+regions:
+  - name: "全球"
+  - name: "美国"
+  - name: "欧洲"
+  - name: "中国"
+  - name: "中东"
+markets:
+  - name: "宏观"
+  - name: "股市"
+  - name: "汇率"
+  - name: "大宗商品"
+  - name: "监管"
+themes:
+  - name: "央行"
+  - name: "通胀"
+  - name: "能源"
+  - name: "AI金融"
+  - name: "监管"
