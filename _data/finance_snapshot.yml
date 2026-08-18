@@ -3,10 +3,13 @@ updated_at: '2026-08-18T15:03:45Z'
 news:
 - source: BBC Business
   title: Global equities trade cautiously ahead of central bank signals
+  link: ''
 - source: IMF News
   title: IMF highlights uneven recovery and persistent financing pressure
+  link: ''
 - source: MarketWatch Top Stories
   title: Oil extends gains as traders weigh supply risks and dollar moves
+  link: ''
 market:
   indices:
   - name: S&P 500

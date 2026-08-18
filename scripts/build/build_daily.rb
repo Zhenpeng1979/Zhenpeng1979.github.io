@@ -85,7 +85,7 @@ MARKDOWN
 
 snapshot = {
   "updated_at" => news["generated_at"] || Time.now.utc.iso8601,
-  "news" => news.fetch("items", []).first(5).map { |item| { "source" => item["source"], "title" => item["title"] } },
+  "news" => news.fetch("items", []).first(5).map { |item| { "source" => item["source"], "title" => item["title"], "link" => item["link"].to_s } },
   "market" => {
     "indices" => market.fetch("indices", []),
     "fx" => market.fetch("fx", [])
